@@ -1,0 +1,9 @@
+name = "boston-transit-mbta-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Your site's origin once deployed ("*" accepts any site: fine for testing only).
+ALLOWED_ORIGIN = "*"
+
+# The key is a secret, not a var: npx wrangler secret put MBTA_API_KEY
