@@ -13,6 +13,7 @@ export async function GET(request) {
   const url = new URL(request.url);
   const path = '/' + (url.searchParams.get('__path') || '').replace(/^\/+/, '');
   url.searchParams.delete('__path');
+  url.searchParams.delete('path'); // Vercel also adds the rewrite's :path as a query param
   url.searchParams.delete('api_key'); // never accept a caller's key
   if (!ALLOWED.test(path)) return new Response('not found', { status: 404 });
 
