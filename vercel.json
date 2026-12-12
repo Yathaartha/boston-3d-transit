@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/mbta/:path*", "destination": "/api/mbta?__path=:path*" }
+  ],
+  "functions": {
+    "api/mbta.js": { "maxDuration": 300 }
+  }
+}
